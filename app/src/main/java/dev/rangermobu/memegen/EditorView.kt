@@ -31,6 +31,7 @@ class EditorView(c: Context, val meme: Meme) : View(c) {
     private var moved = false
     private var gx = 0f; private var gy = 0f
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2f; color = 0x99FFFFFF.toInt(); pathEffect = DashPathEffect(floatArrayOf(10f, 8f), 0f) }
+    private val shade = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 4f; color = 0x66000000 } // contraste sur fond blanc
     private val hot = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 4f; color = 0xFF3B82C4.toInt() }
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF3B82C4.toInt() }
     private val d = resources.displayMetrics.density
@@ -62,8 +63,8 @@ class EditorView(c: Context, val meme: Meme) : View(c) {
 
     override fun onDraw(cv: Canvas) {
         preview?.let { cv.drawBitmap(it, ox, oy, null) }
-        for (i in meme.boxes.indices) if (!meme.boxes[i].hidden && sel != Sel.Text(i)) rect(Sel.Text(i)).let { cv.drawRect(it[0], it[1], it[2], it[3], line) }
-        for (i in meme.stickers.indices) if (!meme.stickers[i].hidden && sel != Sel.Pic(i)) rect(Sel.Pic(i)).let { cv.drawRect(it[0], it[1], it[2], it[3], line) }
+        for (i in meme.boxes.indices) if (!meme.boxes[i].hidden && sel != Sel.Text(i)) rect(Sel.Text(i)).let { cv.drawRect(it[0], it[1], it[2], it[3], shade); cv.drawRect(it[0], it[1], it[2], it[3], line) }
+        for (i in meme.stickers.indices) if (!meme.stickers[i].hidden && sel != Sel.Pic(i)) rect(Sel.Pic(i)).let { cv.drawRect(it[0], it[1], it[2], it[3], shade); cv.drawRect(it[0], it[1], it[2], it[3], line) }
         sel?.let { val r = rect(it); cv.drawRect(r[0], r[1], r[2], r[3], hot); cv.drawCircle(r[2], r[3], 11 * d, fill) }
     }
 
